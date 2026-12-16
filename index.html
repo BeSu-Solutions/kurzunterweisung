@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kurzunterweisung Creality K2 Pro Combo – Einkaufswagenchip | BeSu.Solutions</title>
+<!--
+  Eigenständige Seite für das lokale Intranet.
+  Keine externen Ressourcen, keine Schriften aus dem Netz, kein Tracking, keine Cookies, kein Speichern im Browser.
+  Betriebsspezifische Angaben (Feuerlöscher-Standort, interner Notruf, Sammelplatz ...) unten im Skript unter
+  "BETRIEB" eintragen. Bitte keine Namen von Personen eintragen, sondern Funktionen (z. B. "Ersthelfende: siehe Aushang").
+-->
+<style>
+:root{
+  --green:#AFCB37; --green-dk:#7f9620; --green-lt:#F1F6D9;
+  --ink:#1d1d1b; --muted:#6F6F6F; --line:#dcdcdc; --paper:#ffffff; --bg:#f6f6f4;
+  --red:#C00000; --red-lt:#FCE4E4; --orange:#e08a00;
+  --c1:#2a6fdb; /* Filament 1: Grundkörper */
+  --c2:#AFCB37; /* Filament 2: Logo */
+  --font:"Source Sans Pro","Source Sans 3","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55}
+a{color:var(--green-dk)}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Kopf */
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.topbar img{height:40px;width:auto}
+.topbar .t{font-weight:600;font-size:15px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar nav a{font-size:14px;margin-left:14px;text-decoration:none;color:var(--ink);font-weight:600}
+.topbar nav a:hover{color:var(--green-dk)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--green);width:0}
+
+/* Hero */
+.hero{background:#fff;position:relative;overflow:hidden}
+.hero .band{height:22px;background:var(--green);clip-path:polygon(0 0,100% 0,97% 100%,0 100%);width:72%}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:56px}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:14px;font-weight:700;color:var(--green-dk)}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:700;margin-top:.2em}
+.hero p.lead{font-size:21px;color:#333;max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:24px;font-size:16px}
+.facts div{border-left:3px solid var(--green);padding-left:10px}
+.facts b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.scrollhint{margin-top:30px;font-weight:600;color:var(--muted);font-size:15px}
+.scrollhint span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.herochip svg{width:100%;max-width:360px;display:block;margin:0 auto}
+
+/* Grundregeln */
+.rules{padding:56px 0 24px}
+.rules h2{font-size:30px}
+.rulegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.rule{background:#fff;border-radius:10px;padding:18px;border-top:5px solid var(--green);font-size:16px}
+.rule b{display:block;font-size:18px;margin-bottom:4px}
+.rule.warn{border-top-color:var(--red)}
+
+/* Scrollytelling */
+.scrolly{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding-top:30px}
+.steps{padding-bottom:30vh}
+.step{min-height:88vh;display:flex;align-items:center}
+.step:first-child{min-height:70vh}
+.card{background:#fff;border-radius:12px;padding:26px 28px;box-shadow:0 2px 14px rgba(0,0,0,.06);border-left:6px solid var(--line);transition:border-color .3s,opacity .3s;opacity:.55}
+.step.active .card{border-left-color:var(--green);opacity:1}
+.step.danger.active .card{border-left-color:var(--red)}
+.mod{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.mod .min{float:right;font-weight:600;letter-spacing:0;text-transform:none}
+.card h3{font-size:27px;margin-top:6px}
+.card ul,.card ol{padding-left:1.2em;margin:.4em 0}
+.card li{margin:.25em 0}
+.stopp{background:var(--red-lt);border-left:5px solid var(--red);padding:10px 14px;border-radius:6px;margin-top:14px;font-size:16.5px}
+.stopp b{color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:14px;display:block}
+.hinweis{background:var(--green-lt);border-left:5px solid var(--green);padding:10px 14px;border-radius:6px;margin-top:14px;font-size:16.5px}
+.hinweis b{color:var(--green-dk);text-transform:uppercase;letter-spacing:.06em;font-size:14px;display:block}
+.pill{display:inline-block;background:#eee;border-radius:99px;padding:1px 10px;font-size:15px;font-weight:600;margin:2px 2px 2px 0}
+
+.stagecol{position:relative}
+.stage{position:sticky;top:72px;height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center}
+.stagebox{background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.06);padding:14px 16px 12px}
+.stagebox svg.machine{width:100%;height:auto;max-height:calc(100vh - 250px);display:block}
+.hud{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;align-items:end;margin-top:6px;font-size:13px}
+.gauge b{display:block;color:var(--muted);font-weight:600}
+.gauge .v{white-space:nowrap;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.gauge .bar{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin-top:3px}
+.gauge .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b134,#e0452b);transition:width .9s ease}
+.status{font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;background:#eee;white-space:nowrap;transition:background .3s,color .3s}
+.status.run{background:var(--green);color:#1d1d1b}
+.status.stop{background:var(--red);color:#fff}
+.status.prep{background:#e6eefc;color:#1d4fa0}
+
+/* SVG-Zustände */
+svg .fade{transition:opacity .5s ease}
+svg .hidden{opacity:0;pointer-events:none}
+svg .hl{animation:pulse 1.4s ease-in-out infinite}
+svg .hl-ring{fill:none;stroke:var(--orange);stroke-width:3;opacity:0}
+svg .hl .hl-ring{opacity:1}
+@keyframes pulse{50%{filter:drop-shadow(0 0 6px rgba(224,138,0,.9))}}
+#door{transform-box:fill-box;transform-origin:left center;transition:transform .7s ease}
+#door{transition:opacity .5s}.door-open #door{opacity:0}
+#dooropen{opacity:0;transition:opacity .5s}.door-open #dooropen{opacity:1}
+#bedtop{transition:fill 1s ease}
+.hot #bedtop{fill:#e0452b}
+#nozzleglow{transition:opacity .8s}
+.hot #nozzleglow{opacity:.9}
+#chamberwarm{transition:opacity 1s;opacity:0}
+.hot #chamberwarm{opacity:.18}
+.printing #headmove{animation:headx 2.4s ease-in-out infinite alternate}
+@keyframes headx{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+.printing #gantry{animation:gy 7s ease-in-out infinite alternate}
+@keyframes gy{from{transform:translateY(0)}to{transform:translateY(8px)}}
+.chipbar{transform-box:fill-box;transform-origin:center bottom;transition:transform 1s ease}
+#smoke circle{animation:rise 3s linear infinite;opacity:0}
+#smoke circle:nth-child(2){animation-delay:.7s}#smoke circle:nth-child(3){animation-delay:1.4s}#smoke circle:nth-child(4){animation-delay:2.1s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.75}100%{transform:translateY(-120px) scale(1.8);opacity:0}}
+.airflow path{stroke-dasharray:6 7;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.wifi path{animation:blink 1.6s ease-in-out infinite}
+.wifi path:nth-child(2){animation-delay:.2s}.wifi path:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.cfsled{transition:fill .4s}
+
+/* Abschnitte nach dem Scrollytelling */
+section.block{padding:60px 0}
+section.block h2{font-size:32px}
+section.white{background:#fff}
+.meldekette{counter-reset:k;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.meldekette li{display:grid;grid-template-columns:52px 1fr minmax(160px,auto);gap:14px;align-items:center;background:#fff;border-radius:10px;padding:12px 16px;border-left:5px solid var(--red)}
+section.white .meldekette li{background:var(--bg)}
+.meldekette .n{font-size:26px;font-weight:700;color:var(--red);text-align:center}
+.meldekette .w{font-size:15px;color:var(--muted);text-align:right}
+.emgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.em{background:var(--bg);border-radius:10px;padding:16px;font-size:16px}
+.em b{display:block;font-size:17px;margin-bottom:4px}
+details{background:#fff;border-radius:10px;padding:14px 18px;margin:10px 0;border-left:5px solid var(--green)}
+details summary{cursor:pointer;font-weight:700;font-size:18px}
+details p,details ul{margin:.6em 0 0}
+.checkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.checkgrid fieldset{border:0;background:#fff;border-radius:10px;padding:16px;margin:0}
+.checkgrid legend{font-weight:700;font-size:18px;padding:0;margin-bottom:8px;float:left;width:100%}
+.checkgrid label{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;margin:7px 0;cursor:pointer;clear:both}
+.checkgrid input{width:20px;height:20px;accent-color:var(--green-dk);flex:none;margin-top:2px}
+.checkdone{margin-top:14px;font-weight:700;color:var(--green-dk);min-height:1.5em}
+button.btn{font:inherit;font-size:15px;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;margin-top:12px}
+footer{background:#1d1d1b;color:#ccc;font-size:14.5px;padding:36px 0}
+footer b{color:#fff}
+footer a{color:var(--green)}
+.legal{max-width:60em}
+
+/* Schmal */
+@media (max-width:900px){
+  body{font-size:17px}
+  .topbar nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .herochip{display:none}
+  .rulegrid,.checkgrid,.emgrid{grid-template-columns:1fr 1fr}
+  .scrolly{display:flex;flex-direction:column;gap:0;padding-top:0}
+  .stagecol{order:-1;position:sticky;top:56px;z-index:5;background:var(--bg);padding-bottom:6px}
+  .stage{position:relative;top:0;height:auto}
+  .stagebox{padding:6px 8px;border-radius:0 0 12px 12px}
+  .stagebox svg.machine{max-height:34vh}
+  .hud{font-size:11px}.gauge .v{font-size:15px}
+  .steps{padding-top:10px}
+  .step{min-height:60vh;align-items:flex-start;padding:2vh 0 10vh}
+  .card{opacity:.97}
+  .meldekette li{grid-template-columns:40px 1fr}
+  .meldekette .w{grid-column:2;text-align:left}
+}
+@media (max-width:560px){.rulegrid,.checkgrid,.emgrid,.facts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  #smoke circle{opacity:.6}
+}
+@media print{
+  .topbar,.stagecol,.scrollhint,button.btn{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .scrolly{display:block}
+  .step{min-height:0;display:block;break-inside:avoid;margin:8px 0}
+  .card{opacity:1;box-shadow:none;border:1px solid #ccc}
+  .steps{padding:0}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <img src="data:image/png;base64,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" alt="BeSu.Solutions">
+    <div class="t">Kurzunterweisung · Creality K2 Pro Combo · Einkaufswagenchip</div>
+    <nav aria-label="Abschnitte">
+      <a href="#regeln">Grundregeln</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#notfall">Notfall</a>
+      <a href="#fragen">Kontrollfragen</a>
+      <a href="#checkliste">Checkliste</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Kurzunterweisung · Praxisworkshop</div>
+      <h1>Vom Entwurf zum Einkaufswagenchip</h1>
+      <p class="lead">Wir drucken einen zweifarbigen Chip aus PLA auf dem Creality K2 Pro Combo und gehen dabei jeden Schritt durch: was du tust, worauf du achtest und wann du sofort stoppst.</p>
+      <div class="facts">
+        <div><b>Zielgruppe</b>Kreative Mitarbeitende im Prototypenbau, Erstnutzung</div>
+        <div><b>Dauer / Gruppe</b>ca. 90 Minuten, höchstens 4 Personen</div>
+        <div><b>Arbeitsmittel</b>K2 Pro + 1 CFS, Creality Print 7.x, Messschieber, 1-€-Münze</div>
+        <div><b>Material</b>freigegebenes PLA in zwei Farben, ca. 2–3 g pro Person</div>
+      </div>
+      <p class="scrollhint">Nach unten scrollen, um zu starten <span aria-hidden="true">↓</span></p>
+    </div>
+    <div class="herochip" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <radialGradient id="hg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5b93ec"/><stop offset="1" stop-color="#1f58b5"/></radialGradient>
+        </defs>
+        <ellipse cx="150" cy="268" rx="96" ry="12" fill="#000" opacity=".08"/>
+        <circle cx="150" cy="150" r="112" fill="#1a4da0"/>
+        <circle cx="150" cy="144" r="112" fill="url(#hg)"/>
+        <circle cx="150" cy="144" r="96" fill="none" stroke="#AFCB37" stroke-width="7"/>
+        <g fill="none" stroke="#AFCB37" stroke-width="13" stroke-linejoin="round">
+          <path d="M128 100 l-28 0 l-20 36 l20 36 l44 0 l20 -36"/>
+          <path d="M172 188 l28 0 l20 -36 l-20 -36 l-44 0 l-20 36"/>
+        </g>
+        <circle cx="150" cy="36" r="9" fill="#bcd0f2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="rules wrap" id="regeln">
+  <h2>Die Grundregeln vorab</h2>
+  <p>Bevor irgendetwas bedient wird, kennen alle diese Punkte. Sie gelten in jedem Schritt des Workshops.</p>
+  <div class="rulegrid">
+    <div class="rule warn"><b>Tür auf ist kein Stopp</b>Öffnen von Tür oder Deckel hält den Druck nicht an, die Achsen laufen weiter. Vor jedem Eingriff den Druck stoppen.</div>
+    <div class="rule warn"><b>Heiß</b>Düse bis 300 °C, Heizbett bis 110 °C, Bauraum bis 60 °C. Vor Arbeiten an Düse oder Heizbett ca. 30 Minuten abkühlen lassen.</div>
+    <div class="rule"><b>Lüften</b>Abluftöffnung frei, Raum gelüftet nach ASR A3.6. Ein Filter im Gerät wird nicht als Schutzmaßnahme angerechnet.</div>
+    <div class="rule"><b>Beaufsichtigt</b>Jemand kann innerhalb weniger Minuten am Gerät sein, das Kamerabild läuft über die Software im Betriebsnetzwerk. Im Workshop bleibt immer eine Person am Gerät.</div>
+  </div>
+</section>
+
+<div class="wrap scrolly" id="ablauf">
+  <div class="steps" id="steps">
+
+    <article class="step" data-step="0">
+      <div class="card">
+        <div class="mod">Modul 1 · Sicherheitsrahmen <span class="min">10 Min.</span></div>
+        <h3>Das ist unser Gerät</h3>
+        <p>Der Creality K2 Pro ist ein geschlossener FDM-3D-Drucker: Kunststoff-Filament wird in einer heißen Düse aufgeschmolzen und Schicht für Schicht abgelegt. Oben sitzt das <b>CFS</b> (Creality Filament System) mit vier Steckplätzen. Es wechselt die Farben automatisch.</p>
+        <p>Zeig der Gruppe die Schutzfunktionen am Gerät:</p>
+        <ul>
+          <li><b>Touchscreen</b> mit Stopp</li>
+          <li><b>Netzschalter</b> und Netzstecker</li>
+          <li><b>Kamera</b> im Bauraum, Filamentsensor, Feuchteanzeige am CFS</li>
+        </ul>
+        <div class="hinweis"><b>Gut zu wissen</b>Einen separaten Not-Aus-Taster gibt es nicht. Stopp am Touchscreen oder Netzschalter sind die Wege, das Gerät anzuhalten.</div>
+      </div>
+    </article>
+
+    <article class="step danger" data-step="1">
+      <div class="card">
+        <div class="mod">Modul 1 · Heiße Teile</div>
+        <h3>Drei Stellen werden heiß</h3>
+        <p><span class="pill">Düse bis 300 °C</span> <span class="pill">Heizbett bis 110 °C</span> <span class="pill">Bauraum bis 60 °C</span></p>
+        <p>Nicht anfassen, auch nicht kurz. Frisch gedruckte Teile sind ebenfalls noch warm.</p>
+        <p>Nach dem Ausschalten laut Hersteller <b>etwa 30 Minuten abkühlen lassen</b>, bevor an Düse oder Heizbett gearbeitet wird.</p>
+        <div class="hinweis"><b>Bei einer Verbrennung</b>Sofort mit handwarmem Leitungswasser kühlen (nicht eiskalt, höchstens ca. 10 Minuten), Ersthelfende rufen, ins Verbandbuch eintragen.</div>
+      </div>
+    </article>
+
+    <article class="step danger" data-step="2">
+      <div class="card">
+        <div class="mod">Modul 1 · Bewegte Teile</div>
+        <h3>Tür auf heißt nicht Stopp</h3>
+        <p>Der Druckkopf fährt mit bis zu <b>600 mm/s</b>. Wer die Tür oder den Deckel öffnet, hält den Druck damit <b>nicht</b> an. Die Achsen laufen weiter, die Düse bleibt heiß.</p>
+        <ul>
+          <li>Während des Drucks bleiben Tür und Deckel zu.</li>
+          <li>Nie in den laufenden Druck greifen.</li>
+          <li>Vor jedem Eingriff erst am Touchscreen oder in der Software stoppen.</li>
+          <li>Haare und lose Kleidung sichern. Keine Handschuhe an bewegten Teilen (Herstellervorgabe).</li>
+        </ul>
+        <div class="stopp"><b>Merksatz</b>Erst stoppen, dann öffnen. Die Tür ist ein Sichtschutz, kein Schalter.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="3">
+      <div class="card">
+        <div class="mod">Modul 1 · Emissionen und Material</div>
+        <h3>Luft rein, Luft raus</h3>
+        <p>Beim Aufschmelzen entstehen ultrafeine Partikel und Dämpfe. PLA ist emissionsarm. Trotzdem gilt:</p>
+        <ul>
+          <li>Tür zu, damit die Emissionen über die <b>Abluftführung</b> an der Rückseite abgeführt werden.</li>
+          <li>Abluftöffnung freihalten, Gerät mit mindestens 10 cm Wandabstand.</li>
+          <li><b>Raum lüften</b> nach ASR A3.6. Kein Büroarbeitsplatz direkt am Gerät.</li>
+        </ul>
+        <div class="hinweis"><b>Warum kein Filter?</b>Der Hersteller nennt weder Filterart noch Filterklasse. Ein Filter wird deshalb nicht als Schutzmaßnahme angerechnet. Maßgeblich sind Abluftführung und Raumlüftung.</div>
+        <div class="stopp"><b>Material</b>Nur Filament von der Freigabeliste (Betriebsanweisung Abschnitt 6). ABS, ASA und CF-Filamente nur nach gesonderter Freigabe.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="4">
+      <div class="card">
+        <div class="mod">Modul 2 · Chip konstruieren <span class="min">15 Min.</span></div>
+        <h3>Der Chip entsteht am Rechner</h3>
+        <ol>
+          <li>In Creality Print 7.x ein neues Projekt anlegen. Die Platte im Programm entspricht dem Bauraum von 300 × 300 mm.</li>
+          <li>Zylinder einfügen: <b>Ø 23,25 mm</b> (wie eine 1-€-Münze), <b>1,6 mm</b> hoch.</li>
+          <li>Logo (SVG) oder Text als Teil des Chips hinzufügen, <b>0,6 mm</b> hoch, auf die Oberseite. Gesamtdicke <b>2,2 mm</b>.</li>
+          <li>Kräftige, serifenlose Schrift. Striche unter ca. 0,8 mm druckt die 0,4-mm-Düse kaum sauber.</li>
+          <li>Farben zuordnen: Grundkörper = Filament 1, Logo = Filament 2.</li>
+          <li>Maße mit dem Messschieber an der Münze prüfen, als 3MF speichern (z. B. Chip_Name_Datum).</li>
+        </ol>
+        <div class="hinweis"><b>Hinweis</b>Menünamen können je Version von Creality Print 7.x abweichen. Maßgeblich ist der im Trockenlauf geprüfte Ablauf. Modelle nur aus vertrauenswürdigen Quellen importieren.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="5">
+      <div class="card">
+        <div class="mod">Modul 3 · Einschalten und Verbindung <span class="min">5 Min.</span></div>
+        <h3>Gerät an, Verbindung steht</h3>
+        <ul>
+          <li>Netzschalter einschalten. Beim ersten Start läuft ein längerer Selbsttest, laute Geräusche bei der Resonanzoptimierung sind normal.</li>
+          <li>In Creality Print 7.x den Drucker über seine IP-Adresse hinzufügen (Touchscreen: Einstellungen → Netzwerk). Alternativ Druckdatei per USB-Stick.</li>
+          <li>WLAN nur im 2,4-GHz-Netz. Aufträge nur von freigegebenen Rechnern und Konten senden.</li>
+          <li>Verbindungsstatus und <b>Kamerabild</b> in der Software prüfen.</li>
+        </ul>
+        <div class="hinweis"><b>Zeigen, nicht drücken</b>Stopp am Touchscreen, Netzschalter und Netzstecker gemeinsam zeigen. Während eines Drucks nicht zum Test betätigen.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="6">
+      <div class="card">
+        <div class="mod">Modul 4 · Filament ins CFS <span class="min">10 Min.</span></div>
+        <h3>Zwei Farben laden</h3>
+        <ol>
+          <li>CFS-Deckel öffnen, Spule auf einen freien Steckplatz setzen. Keine Pappspulen mit rauen oder verformten Rändern (Blockiergefahr).</li>
+          <li>Filamentende gerade abschneiden und in den Einzug schieben, bis es automatisch eingezogen wird.</li>
+          <li>Spulen mit RFID werden erkannt, sonst am Touchscreen Marke, Typ, Name und Farbe eintragen.</li>
+          <li>Feuchteanzeige prüfen: <span class="pill" style="background:#dff0b8">grün = ok</span> <span class="pill" style="background:#fde3b8">orange = erhöht</span> <span class="pill" style="background:#f8c9c9">rot = Trockenmittel wechseln</span></li>
+          <li>Deckel schließen, zweite Farbe genauso laden.</li>
+        </ol>
+        <div class="stopp"><b>STOPP-Punkt</b>Unbekanntes oder nicht freigegebenes Filament wird nicht geladen. Bei roter Feuchteanzeige erst Trockenmittel wechseln.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="7">
+      <div class="card">
+        <div class="mod">Modul 5 · Slicen <span class="min">10 Min.</span></div>
+        <h3>Aus dem Modell wird eine Druckdatei</h3>
+        <ul>
+          <li>Druckerprofil „K2 Pro“ mit 0,4-mm-Düse, Filamentprofile passend zum geladenen PLA.</li>
+          <li>Alle Chips der Gruppe gemeinsam auf eine Platte, mit Abstand. Das spart Farbwechsel und Zeit.</li>
+          <li>Startwerte aus dem Systemprofil (z. B. Schichthöhe 0,2 mm). Stützstrukturen sind nicht nötig.</li>
+          <li>Für den Farbwechsel erzeugt der Slicer einen <b>Spülturm</b>. Das ist normal und kostet etwas Material.</li>
+          <li>Vorschau Schicht für Schicht prüfen: Grundkörper in Farbe 1, Logo in Farbe 2, Druckzeit und Materialbedarf plausibel.</li>
+        </ul>
+        <div class="stopp"><b>STOPP-Punkt</b>Keine Profile oder Werte aus fremden Quellen ungeprüft übernehmen. Weicht die Vorschau vom Modell ab, nicht senden.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="8">
+      <div class="card">
+        <div class="mod">Modul 6 · Druckplatte und Bauraum <span class="min">5 Min.</span></div>
+        <h3>Platte sauber, Bauraum frei</h3>
+        <ol>
+          <li>Tür öffnen, Druckplatte (Federstahl mit PEI) abnehmen, auf Rückstände prüfen. Druckfläche nicht mit den Fingern berühren.</li>
+          <li>Bei Bedarf mit wenig Isopropanol und fusselfreiem Tuch reinigen. <b>Nur bei kaltem Gerät</b>, gut ablüften lassen.</li>
+          <li>Platte an den Passstiften ausrichten und flach auflegen.</li>
+          <li>Bauraum auf Werkzeug, Filament- und Spülreste prüfen. Tür und Deckel schließen.</li>
+        </ol>
+        <div class="hinweis"><b>Warum kalt?</b>Isopropanol ist entzündbar, und das Heizbett wird bis 110 °C heiß.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="9">
+      <div class="card">
+        <div class="mod">Modul 7 · Druck starten <span class="min">5 Min.</span></div>
+        <h3>Start und erste Schicht</h3>
+        <p><b>Start-Check</b>, alle Punkte mit Ja beantworten:</p>
+        <ul>
+          <li>Tür und Deckel zu, nichts Fremdes im Bauraum?</li>
+          <li>Freigegebenes Filament, Farbzuordnung bestätigt, Vorschau geprüft?</li>
+          <li>Abluftöffnung frei, Raum gelüftet, keine brennbaren Stoffe am Gerät?</li>
+          <li>Feuerlöscher griffbereit, Stopp und Netzschalter bekannt, eine Person bleibt am Gerät?</li>
+        </ul>
+        <p>Auftrag aus der Software senden, am Touchscreen die Filamentzuordnung bestätigen (mit „–“ angezeigte Farben von Hand zuordnen). Das Gerät heizt auf und nivelliert selbst. Dabei nicht eingreifen. Die erste Schicht durch die Tür oder im Kamerabild beobachten.</p>
+        <div class="stopp"><b>STOPP-Punkt</b>Haftet die erste Schicht nicht oder löst sich ein Chip: Druck stoppen. Erst nach dem Abkühlen Platte reinigen und neu starten.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="10">
+      <div class="card">
+        <div class="mod">Modul 8 · Überwachung <span class="min">15 Min.</span></div>
+        <h3>Der Chip wächst, wir schauen hin</h3>
+        <p>Beobachten durch die Tür, im Kamerabild und am Display.</p>
+        <p><b>Normal:</b> gleichmäßiges Ablegen, kurzes Spülen und Schneiden beim Farbwechsel, leichter Geruch.</p>
+        <p><b>Sofort abbrechen bei:</b></p>
+        <ul>
+          <li>Rauch oder Brandgeruch</li>
+          <li>sich lösenden Teilen oder Fadenknäuel am Druckkopf</li>
+          <li>ungewöhnlichen Geräuschen</li>
+          <li>Filament klemmt im CFS oder Schlauch, Fehlermeldung am Touchscreen</li>
+        </ul>
+        <p>Meldungen der KI-Kameras ernst nehmen. Erst weiterdrucken, wenn die Ursache geklärt ist.</p>
+        <div class="hinweis"><b>Beaufsichtigt heißt</b>Eine verantwortliche Person kann innerhalb weniger Minuten physisch am Gerät sein. Zusätzlich läuft das Kamerabild über die Software im Betriebsnetzwerk. Im Workshop bleibt immer jemand direkt am Gerät.</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="11">
+      <div class="card">
+        <div class="mod">Modul 8 · Teileentnahme</div>
+        <h3>Abkühlen, biegen, fertig</h3>
+        <ol>
+          <li>Abkühlen des Heizbetts abwarten. PLA löst sich kalt besser. Dann Tür öffnen.</li>
+          <li>Druckplatte entnehmen und leicht biegen, bis sich die Chips lösen. <b>Keine Messer oder Spachtel zum Hebeln.</b></li>
+          <li>Spül- und Filamentreste entfernen und entsorgen. Kanten bei Bedarf mit Entgratwerkzeug nacharbeiten, dabei Schutzbrille tragen.</li>
+          <li>Platte wieder einlegen, Tür schließen. Bei Schichtende Gerät ausschalten.</li>
+        </ol>
+        <div class="hinweis"><b>Probe</b>Chip mit dem Messschieber an der 1-€-Münze prüfen und testen, ob er in den Einkaufswagen passt.</div>
+      </div>
+    </article>
+
+    <article class="step danger" data-step="12">
+      <div class="card">
+        <div class="mod">Modul 9 · Notfall <span class="min">10 Min.</span></div>
+        <h3>Rauch im Kamerabild – was jetzt?</h3>
+        <p><b>Szenario-Übung:</b> Im Kamerabild ist Rauch zu sehen, aus dem Gerät riecht es verbrannt. Die Gruppe nennt die Reihenfolge der Schritte und zeigt Stopp, Netzschalter, Feuerlöscher und Fluchtweg.</p>
+        <ol>
+          <li><b>Stoppen:</b> Druck abbrechen, Gerät am Netzschalter aus bzw. Netzstecker ziehen, wenn gefahrlos möglich.</li>
+          <li><b>Alarmieren:</b> Kollegen rufen, Feuerwehr <b>112</b> bzw. innerbetrieblicher Notruf.</li>
+          <li><b>Löschen</b> nur, wenn gefahrlos möglich und der Fluchtweg im Rücken liegt (CO₂-Löscher).</li>
+          <li><b>Verlassen:</b> Bereich verlassen, Tür schließen, Sammelplatz.</li>
+        </ol>
+        <div class="stopp"><b>Flammen im Bauraum</b>Tür nicht reflexartig aufreißen. Sauerstoff facht die Flamme an. Das genaue Vorgehen (Löschversuch oder Abwarten) legt die Geschäftsführung vorab fest.</div>
+        <p style="margin-top:12px"><a href="#notfall">Vollständige Meldekette ansehen ↓</a></p>
+      </div>
+    </article>
+
+    <article class="step" data-step="13">
+      <div class="card">
+        <div class="mod">Modul 10 · Abschluss <span class="min">5 Min.</span></div>
+        <h3>Geschafft: vier Chips, alle sicher</h3>
+        <ul>
+          <li>Kontrollfragen gemeinsam beantworten (unten auf dieser Seite).</li>
+          <li>Unterschrift im Unterweisungsnachweis (Betriebsanweisung Abschnitt 12).</li>
+          <li>Selbstständige Nutzung erst nach vollständiger Unterweisung und praktischer Einweisung. Der erste eigene Druckauftrag läuft unter Aufsicht.</li>
+          <li>Nächste Unterweisung spätestens nach 12 Monaten oder bei Änderungen (neues Filament, weitere CFS-Einheit, anderer Aufstellort).</li>
+        </ul>
+        <p style="margin-top:12px"><a href="#fragen">Zu den Kontrollfragen ↓</a></p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="stagecol" aria-hidden="true">
+    <div class="stage">
+      <div class="stagebox">
+        <svg class="machine" id="machine" viewBox="0 0 560 470" role="img">
+          <defs>
+            <pattern id="purge" width="8" height="6" patternUnits="userSpaceOnUse">
+              <rect width="8" height="3" fill="#2a6fdb"/><rect y="3" width="8" height="3" fill="#AFCB37"/>
+            </pattern>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#dfe8ec" stop-opacity=".25"/><stop offset="1" stop-color="#ffffff" stop-opacity=".5"/>
+            </linearGradient>
+            <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a9bd5"/></marker>
+            <marker id="arrg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7f9620"/></marker>
+          </defs>
+
+          <!-- Boden -->
+          <rect x="0" y="446" width="560" height="2" fill="#e5e5e5"/>
+
+          <!-- Rechner (Verbindung / Kamera) -->
+          <g id="laptop" class="fade">
+            <rect x="8" y="330" width="104" height="70" rx="5" fill="#2b2b2b"/>
+            <rect x="14" y="336" width="92" height="58" rx="2" fill="#eef3f7"/>
+            <g id="screen-cad" class="fade">
+              <circle cx="60" cy="365" r="20" fill="none" stroke="#2a6fdb" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="60" y="369" text-anchor="middle" font-size="9" font-weight="700" fill="#7f9620">LOGO</text>
+            </g>
+            <g id="screen-cam" class="fade">
+              <rect x="14" y="336" width="92" height="58" fill="#3b4249"/>
+              <rect x="30" y="376" width="60" height="5" fill="#777"/>
+              <circle cx="60" cy="366" r="4" fill="#bbb"/>
+              <circle cx="98" cy="342" r="3" fill="#e0452b"/>
+              <text x="20" y="347" font-size="7" fill="#fff">LIVE</text>
+            </g>
+            <path d="M0 400 h120 l-8 8 h-104 z" fill="#3a3a3a"/>
+            <text x="60" y="424" text-anchor="middle" font-size="11" fill="#6F6F6F">Creality Print 7.x</text>
+          </g>
+          <g id="wifi" class="fade wifi" fill="none" stroke="#7f9620" stroke-width="3" stroke-linecap="round">
+            <path d="M46 318 q14 -14 28 0"/>
+            <path d="M38 308 q22 -22 44 0"/>
+            <path d="M30 298 q30 -30 60 0"/>
+            <text x="60" y="276" text-anchor="middle" font-size="11" fill="#7f9620" stroke="none" font-weight="700">Betriebsnetz</text>
+          </g>
+
+          <!-- Feuerlöscher -->
+          <g id="ext" class="fade">
+            <rect x="482" y="356" width="34" height="88" rx="10" fill="#C00000"/>
+            <rect x="490" y="340" width="18" height="18" rx="3" fill="#333"/>
+            <path d="M508 346 q22 4 20 30" stroke="#333" stroke-width="5" fill="none"/>
+            <rect x="486" y="388" width="26" height="22" fill="#fff"/>
+            <text x="499" y="403" text-anchor="middle" font-size="10" font-weight="700" fill="#C00000">CO₂</text>
+            <text x="499" y="464" text-anchor="middle" font-size="11" fill="#6F6F6F">Feuerlöscher</text>
+          </g>
+
+          <!-- Abluft / Raumlüftung -->
+          <g id="air" class="fade airflow" fill="none" stroke-width="3">
+            <path d="M432 170 C 470 160, 480 120, 520 100" stroke="#5a9bd5" marker-end="url(#arr)"/>
+            <path d="M432 200 C 470 200, 490 170, 528 160" stroke="#5a9bd5" marker-end="url(#arr)"/>
+            <text x="554" y="80" text-anchor="end" font-size="12" font-weight="700" fill="#2f6ea8" stroke="none">Abluft + Raumlüftung</text>
+            <text x="554" y="94" text-anchor="end" font-size="11" fill="#2f6ea8" stroke="none" opacity=".8">ASR A3.6</text>
+          </g>
+
+          <!-- CFS -->
+          <g id="cfs">
+            <rect x="160" y="28" width="250" height="70" rx="10" fill="#3a3a3a"/>
+            <rect x="170" y="36" width="230" height="54" rx="6" fill="#4a4a4a"/>
+            <g id="spools">
+              <g><circle cx="200" cy="63" r="20" fill="#555"/><circle id="sp1" cx="200" cy="63" r="20" fill="#2a6fdb" class="fade"/><circle cx="200" cy="63" r="6" fill="#222"/></g>
+              <g><circle cx="255" cy="63" r="20" fill="#555"/><circle id="sp2" cx="255" cy="63" r="20" fill="#AFCB37" class="fade"/><circle cx="255" cy="63" r="6" fill="#222"/></g>
+              <g><circle cx="310" cy="63" r="20" fill="#555"/><circle cx="310" cy="63" r="6" fill="#222"/></g>
+              <g><circle cx="365" cy="63" r="20" fill="#555"/><circle cx="365" cy="63" r="6" fill="#222"/></g>
+            </g>
+            <circle id="humid" class="cfsled" cx="398" cy="40" r="5" fill="#8fd14f"/>
+            <rect class="hl-ring" x="154" y="22" width="262" height="82" rx="13"/>
+          </g>
+          <path id="tube" d="M285 98 C 285 120, 300 128, 300 150" stroke="#999" stroke-width="3" fill="none"/>
+
+          <!-- Drucker-Gehäuse -->
+          <rect x="130" y="104" width="300" height="340" rx="14" fill="#2b2b2b"/>
+          <rect x="148" y="122" width="264" height="262" rx="6" fill="#f2f4f5"/>
+          <rect id="chamberwarm" x="148" y="122" width="264" height="262" rx="6" fill="#f28c28"/>
+
+          <!-- Abluft-Gitter hinten rechts -->
+          <g fill="#555"><rect x="420" y="160" width="10" height="4"/><rect x="420" y="170" width="10" height="4"/><rect x="420" y="180" width="10" height="4"/><rect x="420" y="190" width="10" height="4"/><rect x="420" y="200" width="10" height="4"/></g>
+
+          <!-- Kamera -->
+          <g id="cam"><rect x="160" y="130" width="20" height="12" rx="3" fill="#333"/><circle cx="170" cy="136" r="3.5" fill="#6aa6ff"/><rect class="hl-ring" x="154" y="124" width="32" height="24" rx="5"/></g>
+
+          <!-- Portal + Druckkopf -->
+          <g id="gantry">
+            <rect x="156" y="174" width="248" height="8" rx="3" fill="#8a8a8a"/>
+            <g id="headmove">
+              <g id="head">
+                <rect x="262" y="158" width="36" height="40" rx="5" fill="#1f1f1f"/>
+                <rect x="268" y="164" width="24" height="6" rx="2" fill="#AFCB37"/>
+                <path d="M276 198 h8 l-4 10 z" fill="#c9a227"/>
+                <circle id="nozzleglow" cx="280" cy="208" r="9" fill="#ff6a2b" opacity="0"/>
+                <rect class="hl-ring" x="256" y="152" width="48" height="62" rx="7"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Bauteile auf dem Bett: 4 Chips + Spülturm -->
+          <g id="parts">
+            <g transform="translate(0,0)">
+              <rect class="chipbar base" x="178" y="318" width="34" height="12" fill="#2a6fdb"/>
+              <rect class="chipbar top"  x="186" y="313" width="18" height="5"  fill="#AFCB37"/>
+            </g>
+            <g>
+              <rect class="chipbar base" x="222" y="318" width="34" height="12" fill="#2a6fdb"/>
+              <rect class="chipbar top"  x="230" y="313" width="18" height="5"  fill="#AFCB37"/>
+            </g>
+            <g>
+              <rect class="chipbar base" x="266" y="318" width="34" height="12" fill="#2a6fdb"/>
+              <rect class="chipbar top"  x="274" y="313" width="18" height="5"  fill="#AFCB37"/>
+            </g>
+            <g>
+              <rect class="chipbar base" x="310" y="318" width="34" height="12" fill="#2a6fdb"/>
+              <rect class="chipbar top"  x="318" y="313" width="18" height="5"  fill="#AFCB37"/>
+            </g>
+            <rect class="chipbar tower" x="366" y="290" width="20" height="40" fill="url(#purge)"/>
+          </g>
+
+          <!-- Rauch -->
+          <g id="smoke" class="fade" fill="#555">
+            <circle cx="280" cy="300" r="12"/><circle cx="262" cy="305" r="10"/><circle cx="298" cy="304" r="11"/><circle cx="282" cy="296" r="9"/>
+          </g>
+
+          <!-- Heizbett / Druckplatte -->
+          <g id="bed">
+            <rect x="164" y="346" width="232" height="14" rx="2" fill="#666"/>
+            <rect id="bedtop" x="164" y="334" width="232" height="12" rx="2" fill="#9a9a9a"/>
+            <rect id="plate" x="164" y="330" width="232" height="5" rx="1" fill="#c8a85a"/>
+            <rect class="hl-ring" x="158" y="324" width="244" height="42" rx="5"/>
+          </g>
+
+          <!-- Tür (Glas) -->
+          <g id="doorwrap">
+            <g id="door">
+              <rect x="148" y="122" width="264" height="262" rx="6" fill="url(#glass)" stroke="#555" stroke-width="3"/>
+              <rect x="396" y="220" width="6" height="60" rx="3" fill="#777"/>
+            </g>
+            <rect class="hl-ring" x="142" y="116" width="276" height="274" rx="9"/>
+          </g>
+          <g id="dooropen">
+            <polygon points="148,122 92,150 92,356 148,384" fill="#dfe8ec" fill-opacity=".6" stroke="#555" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="98" y="230" width="5" height="50" rx="2" fill="#777"/>
+            <text x="94" y="140" font-size="12" font-weight="700" fill="#555">Tür offen</text>
+          </g>
+
+          <!-- Touchscreen -->
+          <g id="screen">
+            <rect x="330" y="396" width="74" height="38" rx="4" fill="#111"/>
+            <rect x="334" y="400" width="66" height="30" rx="2" fill="#20303a"/>
+            <rect id="stopbtn" x="350" y="405" width="34" height="20" rx="4" fill="#C00000"/>
+            <text x="367" y="419" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">STOPP</text>
+            <rect class="hl-ring" x="324" y="390" width="86" height="50" rx="6"/>
+          </g>
+
+          <!-- Netzschalter -->
+          <g id="power">
+            <rect x="146" y="404" width="22" height="26" rx="4" fill="#111"/>
+            <rect x="151" y="409" width="12" height="16" rx="2" fill="#e0452b"/>
+            <text x="157" y="420" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">I/O</text>
+            <rect class="hl-ring" x="140" y="398" width="34" height="38" rx="6"/>
+          </g>
+
+          <!-- Beschriftungen -->
+          <g font-size="13" font-weight="700" fill="#1d1d1b">
+            <g id="lab-cfs" class="fade"><text x="285" y="18" text-anchor="middle">CFS · 4 Steckplätze · RFID · Feuchteanzeige</text></g>
+            <g id="lab-temp" class="fade">
+              <line x1="300" y1="206" x2="440" y2="240" stroke="#e0452b" stroke-width="1.5"/>
+              <text x="444" y="244" fill="#C00000">Düse 300 °C</text>
+              <line x1="396" y1="340" x2="440" y2="322" stroke="#e0452b" stroke-width="1.5"/>
+              <text x="444" y="326" fill="#C00000">Heizbett 110 °C</text>
+              <text x="444" y="284" fill="#C00000">Bauraum 60 °C</text>
+            </g>
+            <g id="lab-door" class="fade">
+              <rect x="150" y="226" width="176" height="44" rx="6" fill="#C00000"/>
+              <text x="238" y="245" text-anchor="middle" fill="#fff">Tür offen ≠ Stopp</text>
+              <text x="238" y="262" text-anchor="middle" fill="#fff" font-weight="400" font-size="12">Achsen laufen weiter</text>
+            </g>
+            <g id="lab-safety" class="fade" font-weight="600" font-size="12">
+              <text x="148" y="460" text-anchor="middle">Netzschalter</text>
+              <text x="367" y="460" text-anchor="middle">Touchscreen / Stopp</text>
+              <text x="125" y="140" text-anchor="end">Kamera</text>
+            </g>
+            <g id="lab-ipa" class="fade"><text x="280" y="268" text-anchor="middle" fill="#2f6ea8">nur kalt reinigen · Isopropanol</text></g>
+            <g id="lab-cool" class="fade"><text x="280" y="268" text-anchor="middle" fill="#2f6ea8">abkühlen lassen · Platte biegen</text></g>
+            <g id="lab-fire" class="fade">
+              <rect x="166" y="226" width="228" height="44" rx="6" fill="#C00000"/>
+              <text x="280" y="245" text-anchor="middle" fill="#fff">Stoppen · Alarmieren 112</text>
+              <text x="280" y="262" text-anchor="middle" fill="#fff" font-weight="400" font-size="12">Tür bei Flammen nicht aufreißen</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="hud">
+          <div class="gauge"><b>Düse</b><span class="v" id="tD">25 °C</span><div class="bar"><i id="bD"></i></div></div>
+          <div class="gauge"><b>Heizbett</b><span class="v" id="tB">25 °C</span><div class="bar"><i id="bB"></i></div></div>
+          <div class="gauge"><b>Bauraum</b><span class="v" id="tK">25 °C</span><div class="bar"><i id="bK"></i></div></div>
+          <div class="status" id="status">Aus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="block white" id="notfall">
+  <div class="wrap">
+    <h2>Notfall und Meldekette</h2>
+    <p>Jede Person kann in 10 Sekunden die ersten Schritte nennen und weiß, wo Stopp, Netzschalter, Feuerlöscher und Fluchtweg sind.</p>
+    <ol class="meldekette" id="meldekette">
+      <li><span class="n">1</span><span><b>Stoppen:</b> Druck abbrechen, Gerät ausschalten bzw. Netzstecker ziehen. Eigenschutz geht vor.</span><span class="w">alle</span></li>
+      <li><span class="n">2</span><span><b>Warnen und Alarmieren:</b> Kollegen rufen, Feuerwehr bzw. innerbetrieblicher Notruf.</span><span class="w" data-f="notruf"></span></li>
+      <li><span class="n">3</span><span><b>Löschen</b>, nur wenn gefahrlos möglich.</span><span class="w" data-f="loescher"></span></li>
+      <li><span class="n">4</span><span><b>Bereich verlassen</b>, Tür schließen, Sammelplatz aufsuchen.</span><span class="w" data-f="sammelplatz"></span></li>
+      <li><span class="n">5</span><span><b>Feuerwehr einweisen</b>, Ersthelfende rufen bei Verletzten.</span><span class="w" data-f="ersthilfe"></span></li>
+      <li><span class="n">6</span><span><b>Vorgesetzte und Geschäftsführung informieren.</b></span><span class="w" data-f="vorgesetzte"></span></li>
+      <li><span class="n">7</span><span><b>Gerät sperren</b> (Netzstecker ziehen, Schild „Defekt“), Vorfall bzw. Beinahe-Unfall dokumentieren.</span><span class="w">Vorgesetzte</span></li>
+    </ol>
+    <div class="emgrid">
+      <div class="em"><b>CO₂-Feuerlöscher</b>Strahl auf die Flammenbasis. Nicht auf Personen richten, Schneehorn nicht anfassen (Kälte). In kleinen, geschlossenen Räumen Erstickungsgefahr, danach lüften. Auf Wiederentzündung achten.</div>
+      <div class="em"><b>Verbrennung</b>Sofort mit handwarmem Leitungswasser kühlen, nicht eiskalt, höchstens ca. 10 Minuten. Ersthelfende rufen, Eintrag ins Verbandbuch.</div>
+      <div class="em"><b>Reizung durch Dämpfe</b>Bereich verlassen, lüften. Bei anhaltenden Beschwerden Arzt oder Betriebsarzt.</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="fragen">
+  <div class="wrap">
+    <h2>Kontrollfragen</h2>
+    <p>Erst selbst überlegen, dann aufklappen.</p>
+    <details><summary>1. Welche Teile werden wie heiß, und wie lange lässt du das Gerät vor Eingriffen abkühlen?</summary>
+      <p>Düse bis 300 °C, Heizbett bis 110 °C, Bauraum bis 60 °C. Vor Arbeiten an Düse oder Heizbett laut Hersteller etwa 30 Minuten abkühlen lassen.</p></details>
+    <details><summary>2. Warum bleiben Tür und Deckel während des Drucks zu?</summary>
+      <p>Weil das Öffnen den Druck nicht stoppt: Der Kopf fährt mit bis zu 600 mm/s weiter, die Düse bleibt heiß. Außerdem werden die Emissionen bei geschlossener Tür über die Abluftführung abgeführt. Vor jedem Eingriff erst stoppen.</p></details>
+    <details><summary>3. Welche Filamente darfst du ohne gesonderte Freigabe drucken?</summary>
+      <p>Nur die Filamente auf der Freigabeliste der Betriebsanweisung (Abschnitt 6), im Workshop das freigegebene PLA. ABS, ASA und CF-Filamente nur nach gesonderter Freigabe.</p></details>
+    <details><summary>4. Nenne drei Kriterien, bei denen du den Druck sofort abbrichst.</summary>
+      <ul><li>Rauch oder Brandgeruch</li><li>sich lösende Teile, Fadenknäuel am Druckkopf</li><li>ungewöhnliche Geräusche</li><li>Filament klemmt im CFS oder Schlauch</li><li>Fehlermeldung am Touchscreen</li></ul></details>
+    <details><summary>5. Wie lautet die Meldekette bei Brand? Wo sind Netzschalter und Feuerlöscher?</summary>
+      <p>Stoppen → Alarmieren (112 bzw. interner Notruf) → Löschen nur wenn gefahrlos → Bereich verlassen → Feuerwehr einweisen → Vorgesetzte informieren → Gerät sperren und dokumentieren. Netzschalter und Feuerlöscher am Gerät gemeinsam zeigen. Standort Feuerlöscher: <span data-f="loescher"></span>.</p></details>
+  </div>
+</section>
+
+<section class="block white" id="checkliste">
+  <div class="wrap">
+    <h2>Meine Checkliste: Chip drucken</h2>
+    <p>Zum Abhaken am Gerät. Nichts wird gespeichert; beim Neuladen ist die Liste wieder leer. Die laminierte Fassung liegt neben dem Drucker.</p>
+    <form class="checkgrid" id="checkform" onsubmit="return false">
+      <fieldset><legend>1 Vorbereiten</legend>
+        <label><input type="checkbox">Gerät, Tür, Deckel, Kabel und Schläuche ohne Schaden</label>
+        <label><input type="checkbox">Nur freigegebenes Filament, Feuchteanzeige CFS grün</label>
+        <label><input type="checkbox">Modell: Maße geprüft, Farben den Teilen zugeordnet</label>
+      </fieldset>
+      <fieldset><legend>2 Einrichten</legend>
+        <label><input type="checkbox">Gerät eingeschaltet, Verbindung zur Software steht</label>
+        <label><input type="checkbox">Filament im CFS erkannt bzw. von Hand eingetragen</label>
+        <label><input type="checkbox">Profile K2 Pro / PLA gewählt, Vorschau geprüft</label>
+        <label><input type="checkbox">Druckplatte sauber, ausgerichtet, Bauraum frei, Tür zu</label>
+      </fieldset>
+      <fieldset><legend>3 Starten und beobachten</legend>
+        <label><input type="checkbox">Filamentzuordnung am Touchscreen bestätigt</label>
+        <label><input type="checkbox">Erste Schicht beobachtet; Feuerlöscher und Netzschalter bekannt, ich bleibe am Gerät</label>
+        <label><input type="checkbox">Abbruch bei Rauch, losen Teilen, Fadenknäuel, Geräuschen, Fehlermeldung</label>
+      </fieldset>
+      <fieldset><legend>4 Danach</legend>
+        <label><input type="checkbox">Heizbett abkühlen lassen, dann Tür öffnen</label>
+        <label><input type="checkbox">Platte biegen, Teile lösen, Spülreste entsorgen</label>
+        <label><input type="checkbox">Platte zurück, Tür zu, bei Schichtende Gerät aus</label>
+      </fieldset>
+    </form>
+    <div class="checkdone" id="checkdone" aria-live="polite"></div>
+    <button class="btn" type="button" id="checkreset">Liste zurücksetzen</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap legal">
+    <p><b>Grundlage:</b> Kurzunterweisung „Einkaufswagenchip“, Betriebsanweisung und Gefährdungsbeurteilung Creality K2 Pro Combo (BeSu.Solutions, Prototypenbau). Unterweisung nach § 12 BetrSichV und § 4 DGUV Vorschrift 1. Der Nachweis erfolgt mit Unterschrift in Abschnitt 12 der Betriebsanweisung; diese Seite ersetzt weder die Unterweisung durch die unterweisende Person noch die praktische Einweisung am Gerät.</p>
+    <p>Technische Angaben nach Herstellerangaben (Creality K2 Pro Combo, Stand Dezember 2026). Menübezeichnungen können je Version von Creality Print 7.x abweichen. Bei Abweichungen gilt die freigegebene Betriebsanweisung am Gerät.</p>
+    <p>Diese Seite lädt keine externen Inhalte, setzt keine Cookies und speichert nichts.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Betriebsspezifische Angaben: hier eintragen (keine Personennamen, nur Funktionen/Orte) ===== */
+var BETRIEB = {
+  notruf:      "112 / interner Notruf: siehe Aushang",
+  loescher:    "siehe Aushang am Gerät",
+  sammelplatz: "Sammelplatz: siehe Aushang",
+  ersthilfe:   "Ersthelfende: siehe Aushang",
+  vorgesetzte: "siehe Aushang"
+};
+/* ================================================================================================== */
+
+(function(){
+  document.querySelectorAll('[data-f]').forEach(function(el){ el.textContent = BETRIEB[el.getAttribute('data-f')] || ''; });
+
+  var svg = document.getElementById('machine');
+  var stageWrap = svg; // Klassen am SVG
+  var togg = ['laptop','screen-cad','screen-cam','wifi','ext','air','sp1','sp2','smoke',
+              'lab-cfs','lab-temp','lab-door','lab-safety','lab-ipa','lab-cool','lab-fire'];
+  var hlParts = ['cfs','cam','head','bed','doorwrap','screen','power'];
+
+  /* Zustand je Schritt */
+  var S = [
+    {show:['sp1','sp2','lab-cfs','lab-safety','ext'], hl:['screen','power','cam'], st:['Aus',''], t:[25,25,25], chip:0},
+    {show:['sp1','sp2','lab-temp'], hl:['head','bed'], hot:1, st:['Heiß','stop'], t:[300,110,60], chip:0},
+    {show:['sp1','sp2','lab-door'], hl:['doorwrap','head'], hot:1, door:1, print:1, st:['Druck läuft weiter!','stop'], t:[220,60,35], chip:.35},
+    {show:['sp1','sp2','air'], hl:['doorwrap'], hot:1, print:1, st:['Druck läuft','run'], t:[220,60,35], chip:.5},
+    {show:['laptop','screen-cad'], hl:[], st:['Aus',''], t:[25,25,25], chip:0},
+    {show:['laptop','screen-cam','wifi','lab-safety','sp1','sp2'], hl:['screen','power','cam'], st:['Bereit · verbunden','prep'], t:[25,25,25], chip:0},
+    {show:['sp1','sp2','lab-cfs'], hl:['cfs'], st:['Filament laden','prep'], t:[25,25,25], chip:0, humid:'#8fd14f'},
+    {show:['laptop','screen-cad','sp1','sp2'], hl:[], st:['Slicen','prep'], t:[25,25,25], chip:0},
+    {show:['sp1','sp2','lab-ipa'], hl:['bed'], door:1, st:['Kalt · vorbereiten','prep'], t:[25,25,25], chip:0},
+    {show:['sp1','sp2','ext','laptop','screen-cam','wifi'], hl:['bed','head'], hot:1, print:1, st:['Erste Schicht','run'], t:[220,60,35], chip:.1},
+    {show:['sp1','sp2','laptop','screen-cam','wifi','air','ext'], hl:['cam'], hot:1, print:1, st:['Druck läuft · Farbwechsel','run'], t:[220,60,35], chip:.85},
+    {show:['sp1','sp2','lab-cool'], hl:['bed'], door:1, st:['Fertig · abkühlen','prep'], t:[45,35,30], chip:1},
+    {show:['sp1','sp2','smoke','ext','lab-fire','lab-safety'], hl:['screen','power'], hot:1, st:['STOPPEN!','stop'], t:[220,60,35], chip:.6},
+    {show:['sp1','sp2'], hl:[], st:['Aus · unterwiesen',''], t:[25,25,25], chip:1}
+  ];
+  var MAX = [300,110,60];
+  var cur = -1;
+
+  function setChip(p){
+    var base = Math.min(p/0.73,1), top = Math.max(0,Math.min((p-0.73)/0.27,1));
+    svg.querySelectorAll('.chipbar.base').forEach(function(e){ e.style.transform='scaleY('+base+')'; });
+    svg.querySelectorAll('.chipbar.top').forEach(function(e){ e.style.transform='scaleY('+top+')'; });
+    svg.querySelectorAll('.chipbar.tower').forEach(function(e){ e.style.transform='scaleY('+p+')'; });
+  }
+  function apply(i){
+    if(i===cur) return; cur=i; var s=S[i];
+    togg.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.toggle('hidden', s.show.indexOf(id)<0); });
+    hlParts.forEach(function(id){ document.getElementById(id).classList.toggle('hl', s.hl.indexOf(id)>=0); });
+    svg.classList.toggle('hot', !!s.hot);
+    svg.classList.toggle('door-open', !!s.door);
+    svg.classList.toggle('printing', !!s.print);
+    document.getElementById('humid').setAttribute('fill', s.humid||'#8fd14f');
+    setChip(s.chip);
+    var ids=['D','B','K'];
+    ids.forEach(function(k,n){
+      document.getElementById('t'+k).textContent = s.t[n]+' °C';
+      document.getElementById('b'+k).style.width = (s.t[n]<=25?0:Math.round(s.t[n]/MAX[n]*100))+'%';
+    });
+    var st=document.getElementById('status'); st.textContent=s.st[0]; st.className='status '+s.st[1];
+    document.querySelectorAll('.step').forEach(function(el){ el.classList.toggle('active', +el.dataset.step===i); });
+  }
+  apply(0);
+
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) apply(+e.target.dataset.step); });
+    },{rootMargin: window.innerWidth<=900 ? '-55% 0px -40% 0px' : '-45% 0px -45% 0px'});
+    steps.forEach(function(s){ io.observe(s); });
+  } else {
+    steps.forEach(function(s){ s.classList.add('active'); });
+  }
+
+  /* Fortschrittsbalken */
+  var bar=document.getElementById('progress');
+  function prog(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); bar.style.width=(p*100).toFixed(1)+'%'; }
+  window.addEventListener('scroll',prog,{passive:true}); prog();
+
+  /* Checkliste (nur im Speicher der Seite) */
+  var boxes=document.querySelectorAll('#checkform input');
+  function chk(){ var n=0; boxes.forEach(function(b){ if(b.checked) n++; });
+    document.getElementById('checkdone').textContent = n===boxes.length ? 'Alle Punkte erledigt. Gute Arbeit!' : n+' von '+boxes.length+' erledigt'; }
+  boxes.forEach(function(b){ b.addEventListener('change',chk); }); chk();
+  document.getElementById('checkreset').addEventListener('click',function(){ boxes.forEach(function(b){ b.checked=false; }); chk(); });
+})();
+</script>
+</body>
+</html>
